@@ -1,4 +1,8 @@
 import { Link } from 'react-router-dom';
+import { Github, Linkedin } from 'lucide-react';
+
+const GITHUB_URL = 'https://github.com/atiqahadryiana';
+const LINKEDIN_URL = 'www.linkedin.com/in/sitinuratiqahadryiana';
 
 export function Footer() {
   return (
@@ -31,6 +35,7 @@ export function Footer() {
             <p className="footer-heading">Reference</p>
             <ul className="footer-links">
               <li><Link to="/rubric" className="footer-link">Rubric Guide</Link></li>
+              <li><Link to="/privacy" className="footer-link">Privacy Note</Link></li>
               <li><Link to="/" className="footer-link">Overview</Link></li>
             </ul>
           </div>
@@ -44,8 +49,34 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <span>© 2026 Markaholic. Mobile-first academic assessment workspace.</span>
-          <span>Local preview mode — uploaded files stay in your browser.</span>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem 1.25rem' }}>
+            <span>© 2026 Markaholic. All rights reserved.</span>
+            <Link to="/privacy" className="footer-link" style={{ minHeight: '44px', fontSize: 'var(--text-sm)' }}>
+              Privacy Note
+            </Link>
+          </div>
+          <div className="footer-socials" aria-label="Social links">
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-social-link"
+              aria-label="GitHub profile"
+              title="GitHub"
+            >
+              <Github size={19} aria-hidden="true" />
+            </a>
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-social-link"
+              aria-label="LinkedIn profile"
+              title="LinkedIn"
+            >
+              <Linkedin size={19} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>
