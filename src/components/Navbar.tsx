@@ -3,10 +3,11 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   BookOpen,
   ChevronRight,
-  History,
   Home,
   LayoutDashboard,
   Menu,
+  Moon,
+  Sun,
   Upload,
   X,
 } from 'lucide-react';
@@ -14,13 +15,22 @@ import {
 const NAV_ITEMS = [
   { to: '/', label: 'Home', description: 'Overview & features', icon: Home },
   { to: '/dashboard', label: 'Dashboard', description: 'Scores, charts & checklist', icon: LayoutDashboard },
-  { to: '/history', label: 'History', description: 'Saved past reports', icon: History },
   { to: '/rubric', label: 'Rubric Guide', description: 'Weights & grading bands', icon: BookOpen },
 ];
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      return 'dark';
+    }
+    return 'light';
+  });
   const location = useLocation();
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -66,6 +76,16 @@ export function Navbar() {
         </nav>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={() => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+          >
+            {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+          </button>
+
           <Link to="/upload" className="btn btn-primary btn-sm nav-desktop__cta">
             <Upload size={16} aria-hidden="true" />
             <span>New Assessment</span>

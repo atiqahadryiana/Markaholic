@@ -29,7 +29,7 @@ Upload a report with its rubric, inspect criterion-by-criterion feedback<br>and 
 | 🧭 | **Smart navigation** | Grouped desktop pill bar with primary CTA; animated drawer with link descriptions below `1024px` |
 | 📤 | **Dual document upload** | Report and Rubric cards, drag-and-drop, native mobile pickers, filename wrapping, sample loader |
 | 📊 | **Assessment dashboard** | Collapsible sidebar, KPI grid, bar and radar charts, criteria accordions, persistent checklist |
-| 🗂️ | **History & rubric guide** | Tables become stacked cards below `1024px`, with search, filters and a weight chart |
+| 🗂️ | **Rubric guide** | Tables become stacked cards below `1024px`, paired with a weight distribution chart |
 | 🔒 | **Privacy note** | Plain-language overview at `/privacy` |
 | ♿ | **Accessibility** | Fluid `clamp()` type, WCAG AA contrast, keyboard navigation, skip link, `:focus-visible`, reduced motion, ≥44px touch targets |
 
@@ -110,7 +110,6 @@ Markaholic/
 │   │   └── assessments.ts      # Types, grading helpers & sample assessments
 │   ├── pages/
 │   │   ├── DashboardPage.tsx   # KPIs, charts, rubric accordions & checklist
-│   │   ├── HistoryPage.tsx     # Search/filter table <-> stacked cards
 │   │   ├── LandingPage.tsx     # Hero preview, features & workflow
 │   │   ├── PrivacyPage.tsx     # Local data & preview-mode privacy note
 │   │   ├── RubricGuidePage.tsx # Rubric weights & descriptor reference
@@ -175,7 +174,7 @@ Upload a report with its rubric, inspect criterion-by-criterion feedback<br>and 
 | 🧭 | **Smart navigation** | Grouped desktop pill bar with primary CTA; animated drawer with link descriptions below `1024px` |
 | 📤 | **Dual document upload** | Report and Rubric cards, drag-and-drop, native mobile pickers, filename wrapping, sample loader |
 | 📊 | **Assessment dashboard** | Collapsible sidebar, KPI grid, bar and radar charts, criteria accordions, persistent checklist |
-| 🗂️ | **History & rubric guide** | Tables become stacked cards below `1024px`, with search, filters and a weight chart |
+| 🗂️ | **Rubric guide** | Tables become stacked cards below `1024px`, paired with a weight distribution chart |
 | 🔒 | **Privacy note** | Plain-language overview at `/privacy` |
 | ♿ | **Accessibility** | Fluid `clamp()` type, WCAG AA contrast, keyboard navigation, skip link, `:focus-visible`, reduced motion, ≥44px touch targets |
 
@@ -256,7 +255,6 @@ Markaholic/
 │   │   └── assessments.ts      # Types, grading helpers & sample assessments
 │   ├── pages/
 │   │   ├── DashboardPage.tsx   # KPIs, charts, rubric accordions & checklist
-│   │   ├── HistoryPage.tsx     # Search/filter table <-> stacked cards
 │   │   ├── LandingPage.tsx     # Hero preview, features & workflow
 │   │   ├── PrivacyPage.tsx     # Local data & preview-mode privacy note
 │   │   ├── RubricGuidePage.tsx # Rubric weights & descriptor reference
