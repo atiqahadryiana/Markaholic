@@ -9,8 +9,8 @@ const PRIVACY_POINTS = [
   },
   {
     icon: Database,
-    title: 'Local browser storage only',
-    body: 'Assessment summaries, rubric scores, and revision checklist states are saved in your browser’s localStorage so your progress stays intact between refreshes on the same device.',
+    title: 'No saved history',
+    body: 'Markaholic does not save assessment history to localStorage, cookies, or any database. Everything exists only in memory for your current tab and clears as soon as you refresh or close the page.',
   },
   {
     icon: EyeOff,
