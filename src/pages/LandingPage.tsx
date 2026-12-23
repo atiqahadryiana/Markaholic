@@ -1,14 +1,20 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   BarChart3,
+  BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   ClipboardCheck,
   FileCheck2,
+  GraduationCap,
   Layers,
   Smartphone,
   Sparkles,
   Upload,
+  Users,
 } from 'lucide-react';
 
 const PREVIEW_CRITERIA = [
@@ -17,6 +23,13 @@ const PREVIEW_CRITERIA = [
   { label: 'Analytical Depth', score: 76, color: 'var(--warning)' },
   { label: 'Organization & Flow', score: 93, color: 'var(--success)' },
   { label: 'Citations & Style', score: 80, color: 'var(--success)' },
+];
+
+const HIGHLIGHTS = [
+  { value: '320–1920px', label: 'Fluid responsive range' },
+  { value: '100% Local', label: 'Browser-only preview' },
+  { value: '0 History', label: 'No saved user data' },
+  { value: 'WCAG AA', label: 'Accessible contrast & focus' },
 ];
 
 const FEATURES = [
@@ -43,12 +56,12 @@ const FEATURES = [
   {
     icon: Smartphone,
     title: 'True Mobile-First Layout',
-    body: 'Zero horizontal scroll. Wide assessment tables automatically convert into readable stacked cards on smaller screens.',
+    body: 'Zero horizontal scroll. Wide rubric tables automatically convert into readable stacked cards on smaller screens.',
   },
   {
     icon: Layers,
-    title: 'Clean White Grid Nude Canvas',
-    body: 'Warm, distraction-free editorial grid aesthetic tuned for long reading sessions and crisp WCAG AA contrast.',
+    title: 'Light & Dark Grid Themes',
+    body: 'Switch seamlessly between the signature White Grid Nude light theme and a warm dark espresso grid.',
   },
 ];
 
@@ -66,11 +79,50 @@ const STEPS = [
   {
     num: '03',
     title: 'Act on the Checklist',
-    body: 'Work through concrete improvement items before final submission and track completed edits across sessions.',
+    body: 'Work through concrete improvement items before final submission and refine every section with confidence.',
+  },
+];
+
+const AUDIENCES = [
+  {
+    icon: GraduationCap,
+    title: 'Students',
+    body: 'Catch missing rubric criteria, weak evidence, and citation gaps before submitting your final draft.',
+  },
+  {
+    icon: Users,
+    title: 'Lecturers & TAs',
+    body: 'Organize structured criterion feedback cleanly so grading feels consistent and easy for learners to read.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Writing Tutors',
+    body: 'Walk through prioritized revision checklists together on a laptop, tablet, or phone in real time.',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'Are my uploaded reports saved or sent anywhere?',
+    a: 'No. Markaholic runs entirely in your browser in preview mode. Files are never uploaded to a server, and no assessment history is stored in localStorage or cookies.',
+  },
+  {
+    q: 'Which file formats are supported?',
+    a: 'You can attach reports as PDF, DOC, DOCX, TXT, or MD, and grading rubrics as PDF, DOCX, XLSX, CSV, TXT, or MD.',
+  },
+  {
+    q: 'Does it work on mobile phones without drag-and-drop?',
+    a: 'Yes. Every upload card uses a large, touch-friendly button linked directly to your device’s native file picker, and wide tables automatically stack into readable cards on smaller screens.',
+  },
+  {
+    q: 'How is the dark mode styled?',
+    a: 'Use the Sun/Moon toggle in the navigation bar to switch between the White Grid Nude light palette and a warm dark espresso grid theme at any time.',
   },
 ];
 
 export function LandingPage() {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   return (
     <>
       {/* Hero Section */}
@@ -108,7 +160,7 @@ export function LandingPage() {
                 </span>
                 <span className="hero-meta__item">
                   <CheckCircle2 size={16} aria-hidden="true" />
-                  Responsive 320px–1920px+
+                  Private by design — no history saved
                 </span>
               </div>
             </div>
@@ -170,6 +222,18 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* Highlights Strip */}
+      <section className="container" aria-label="Platform highlights" style={{ paddingBottom: 'clamp(1.5rem, 4vw, 2.5rem)' }}>
+        <div className="stats-strip">
+          {HIGHLIGHTS.map((item) => (
+            <div key={item.label} className="stat-tile">
+              <span className="stat-tile__value">{item.value}</span>
+              <span className="stat-tile__label">{item.label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Feature Cards */}
       <section className="section-block" aria-labelledby="features-heading">
         <div className="container">
@@ -226,6 +290,71 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* Who It's For */}
+      <section className="section-block" aria-labelledby="audience-heading">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Who it helps</span>
+            <h2 id="audience-heading" className="text-h2">
+              Made for every stage of academic review
+            </h2>
+          </div>
+
+          <div className="steps-grid">
+            {AUDIENCES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <article key={item.title} className="feature-card">
+                  <span className="icon-tile" aria-hidden="true">
+                    <Icon size={22} />
+                  </span>
+                  <h3 className="text-h3">{item.title}</h3>
+                  <p className="text-secondary" style={{ fontSize: 'var(--text-sm)', lineHeight: 1.6 }}>
+                    {item.body}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="section-block" aria-labelledby="faq-heading">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">FAQ</span>
+            <h2 id="faq-heading" className="text-h2">
+              Quick answers before you start
+            </h2>
+          </div>
+
+          <div className="faq-list">
+            {FAQS.map((faq, index) => {
+              const isOpen = openFaq === index;
+              return (
+                <article key={faq.q} className="faq-item">
+                  <button
+                    type="button"
+                    className="faq-trigger"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenFaq(isOpen ? null : index)}
+                  >
+                    <span>{faq.q}</span>
+                    {isOpen ? (
+                      <ChevronUp size={18} aria-hidden="true" style={{ flexShrink: 0, color: 'var(--text-muted)' }} />
+                    ) : (
+                      <ChevronDown size={18} aria-hidden="true" style={{ flexShrink: 0, color: 'var(--text-muted)' }} />
+                    )}
+                  </button>
+                  {isOpen && <p className="faq-answer">{faq.a}</p>}
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
       {/* Bottom CTA Banner */}
       <section className="section-block">
         <div className="container">
@@ -246,7 +375,7 @@ export function LandingPage() {
               <Link
                 to="/dashboard"
                 className="btn btn-secondary"
-                style={{ background: 'transparent', color: 'var(--text-on-dark)', borderColor: 'rgba(250,247,243,0.35)' }}
+                style={{ background: 'transparent', color: 'var(--text-on-dark)', borderColor: 'rgba(128,128,128,0.45)' }}
               >
                 Explore Dashboard
               </Link>
