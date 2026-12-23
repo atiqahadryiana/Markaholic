@@ -137,11 +137,6 @@ Markaholic/
 > [!IMPORTANT]
 > Markaholic currently runs in **local preview mode**. Uploaded reports and rubrics are read inside your browser to generate preview assessments, and saved scores and checklist states are stored in `localStorage`. No files are sent to an external server.
 
----
-
-## 📄 License
-
-© 2026 Markaholic. All rights reserved.
 
 ---
 
