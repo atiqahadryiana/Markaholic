@@ -13,7 +13,7 @@ const VIEWPORTS = [
   { name: 'Large desktop', width: 1920, height: 1080 },
 ];
 
-const ROUTES = ['/', '/upload', '/dashboard', '/history', '/rubric'];
+const ROUTES = ['/', '/upload', '/dashboard', '/rubric', '/privacy'];
 
 async function run() {
   const server = await preview({
@@ -119,10 +119,10 @@ async function run() {
         if (vp.width >= 1024 && !metrics.desktopNavVisible) {
           issues.push('desktop nav should be visible at 1024px+');
         }
-        if ((route === '/history' || route === '/rubric') && vp.width < 1024 && metrics.tableVisible) {
+        if (route === '/rubric' && vp.width < 1024 && metrics.tableVisible) {
           issues.push('wide table should convert to stacked cards below 1024px');
         }
-        if ((route === '/history' || route === '/rubric') && vp.width >= 1024 && !metrics.tableVisible) {
+        if (route === '/rubric' && vp.width >= 1024 && !metrics.tableVisible) {
           issues.push('desktop table should be visible at 1024px+');
         }
 

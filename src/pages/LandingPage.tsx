@@ -244,11 +244,11 @@ export function LandingPage() {
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link
-                to="/history"
+                to="/dashboard"
                 className="btn btn-secondary"
                 style={{ background: 'transparent', color: 'var(--text-on-dark)', borderColor: 'rgba(250,247,243,0.35)' }}
               >
-                View History
+                Explore Dashboard
               </Link>
             </div>
           </div>

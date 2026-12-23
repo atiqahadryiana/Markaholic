@@ -19,8 +19,8 @@ const PRIVACY_POINTS = [
   },
   {
     icon: Trash2,
-    title: 'Full control over your data',
-    body: 'You can delete any individual assessment from the History page, or clear your browser’s site data to remove every locally saved record immediately.',
+    title: 'Instant clean slate',
+    body: 'Because nothing is stored persistently, simply refreshing or closing your browser tab clears your current assessment immediately.',
   },
 ];
 

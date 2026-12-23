@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
   BookOpen,
   ChevronRight,
-  History,
   Home,
   LayoutDashboard,
   Menu,
@@ -14,7 +13,6 @@ import {
 const NAV_ITEMS = [
   { to: '/', label: 'Home', description: 'Overview & features', icon: Home },
   { to: '/dashboard', label: 'Dashboard', description: 'Scores, charts & checklist', icon: LayoutDashboard },
-  { to: '/history', label: 'History', description: 'Saved past reports', icon: History },
   { to: '/rubric', label: 'Rubric Guide', description: 'Weights & grading bands', icon: BookOpen },
 ];
 

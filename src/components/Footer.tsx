@@ -27,7 +27,6 @@ export function Footer() {
             <ul className="footer-links">
               <li><Link to="/upload" className="footer-link">Upload Documents</Link></li>
               <li><Link to="/dashboard" className="footer-link">Assessment Dashboard</Link></li>
-              <li><Link to="/history" className="footer-link">Past Assessments</Link></li>
             </ul>
           </div>
 
