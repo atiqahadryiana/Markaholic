@@ -1,22 +1,80 @@
-# Markaholic
+<div align="center">
 
-**Markaholic** is a mobile-first, fully responsive academic report and rubric assessment workspace built with React, TypeScript, and Vite. Upload a report alongside its grading rubric, inspect structured criterion-by-criterion feedback with responsive charts, and track improvements with a touch-friendly revision checklist.
+# 📝 Markaholic
+
+### Academic report & rubric assessment workspace
+
+Upload a report with its rubric, inspect criterion-by-criterion feedback<br>and track improvements with a touch-friendly revision checklist
+
+![React](https://img.shields.io/badge/React_18-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite_6-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge)
+
+<img src="https://open-sdg.org/sdg-translations/assets/img/goals/en/4.png" width="60" alt="SDG 4: Quality Education">
+
+<br>
+
+[Features](#-features) · [Quick Start](#-getting-started) · [Testing](#-responsive-testing) · [Structure](#-project-structure) · [Privacy](#-privacy--preview-mode)
+
+</div>
 
 ---
 
-## Features
+## ✨ Features
 
-- **Mobile-First Responsive Design** — Intentional layouts across all 7 screen tiers (`320px` to `1920px+`) with zero horizontal scrolling and a subtle **White Grid Nude** background.
-- **Smart Navigation** — Grouped desktop pill bar with icons and a primary CTA; smooth animated expandable drawer with link descriptions on mobile and tablet (`<1024px`).
-- **Dual Document Upload** — Side-by-side Report and Rubric upload cards on tablet/desktop, stacked cards on mobile. Supports drag-and-drop, native mobile file pickers, long filename wrapping, and a one-click sample loader.
-- **Interactive Assessment Dashboard** — Collapsible desktop sidebar, compact mobile section pills, KPI summary grid, responsive Recharts bar and radar charts, expandable rubric criteria accordions, and a session-only revision checklist.
-- **Responsive History & Rubric Guide** — Wide data tables on desktop (`1024px+`) automatically convert into stacked cards on mobile and tablet, paired with search/filter controls and a weight-distribution chart.
-- **Privacy Note (`/privacy`)** — Plain-language overview of how uploaded files stay local inside your browser in preview mode.
-- **Accessible by Default** — Fluid `clamp()` typography, WCAG AA contrast, keyboard navigation, skip link, `:focus-visible` states, reduced-motion support, and ≥44px minimum touch targets.
+| | Feature | Highlights |
+|:-:|---|---|
+| 📱 | **Mobile-first design** | 7 screen tiers from `320px` to `1920px+`, no horizontal scrolling, White Grid Nude background |
+| 🧭 | **Smart navigation** | Grouped desktop pill bar with primary CTA; animated drawer with link descriptions below `1024px` |
+| 📤 | **Dual document upload** | Report and Rubric cards, drag-and-drop, native mobile pickers, filename wrapping, sample loader |
+| 📊 | **Assessment dashboard** | Collapsible sidebar, KPI grid, bar and radar charts, criteria accordions, persistent checklist |
+| 🗂️ | **History & rubric guide** | Tables become stacked cards below `1024px`, with search, filters and a weight chart |
+| 🔒 | **Privacy note** | Plain-language overview at `/privacy` |
+| ♿ | **Accessibility** | Fluid `clamp()` type, WCAG AA contrast, keyboard navigation, skip link, `:focus-visible`, reduced motion, ≥44px touch targets |
+
+## 🧰 Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Framework | React 18 + TypeScript |
+| Build tool | Vite 6 |
+| Routing | React Router v6 |
+| Charts | Recharts |
+| Icons | Lucide React |
+| Styling | Custom CSS design tokens (`clamp()`, Grid, Flexbox) |
+| Testing | Playwright (`playwright-core` with local Chrome) |
 
 ---
 
-## Responsive Breakpoints
+## 🚀 Getting Started
+
+**Prerequisites:** Node.js 18+ (tested on Node 24) and npm.
+
+```powershell
+npm install          # install dependencies
+npm run dev          # start the development server
+npm run build        # production build
+npm run preview      # preview the build
+```
+
+---
+
+## 🧪 Responsive Testing
+
+```powershell
+npm run test:responsive
+```
+
+The suite verifies all 5 routes at `320`, `375`, `430`, `768`, `1024`, `1440` and `1920px`, checking for:
+
+- Horizontal and header overflow
+- Interactive touch targets of at least 44px
+- Mobile drawer expansion
+- Table-to-card conversion below `1024px`
+
+<details>
+<summary><b>Responsive breakpoints</b></summary>
 
 | Tier | Width |
 |---|---:|
@@ -28,62 +86,17 @@
 | Desktop | 1280px – 1535px |
 | Large desktop | 1536px+ |
 
----
-
-## Tech Stack
-
-- **Framework:** React 18 + TypeScript
-- **Build Tool:** Vite 6
-- **Routing:** React Router v6
-- **Charts:** Recharts
-- **Icons:** Lucide React
-- **Styling:** Custom CSS design tokens (`clamp()`, CSS Grid, Flexbox)
-- **Responsive Testing:** Playwright (`playwright-core` using local Chrome)
+</details>
 
 ---
 
-## Getting Started
+## 🗂 Project Structure
 
-### Prerequisites
-
-- Node.js 18+ (tested on Node 24)
-- npm
-
-### Installation
-
-```powershell
-npm install
-```
-
-### Development Server
-
-```powershell
-npm run dev
-```
-
-### Production Build
-
-```powershell
-npm run build
-npm run preview
-```
-
-### Automated Responsive Tests
-
-Verify all 5 routes across 7 viewport widths (`320px`, `375px`, `430px`, `768px`, `1024px`, `1440px`, `1920px`):
-
-```powershell
-npm run test:responsive
-```
-
-The suite checks for horizontal overflow, header overflow, ≥44px interactive touch targets, mobile drawer expansion, and table-to-card conversion below `1024px`.
-
----
-
-## Project Structure
+<details>
+<summary><b>Click to expand</b></summary>
 
 ```text
-Markholic/
+Markaholic/
 ├── public/
 │   └── favicon.svg
 ├── src/
@@ -92,7 +105,7 @@ Markholic/
 │   │   ├── Layout.tsx          # Shared shell with skip link, header & footer
 │   │   └── Navbar.tsx          # Desktop pill nav & animated mobile drawer
 │   ├── context/
-│   │   └── AssessmentContext.tsx  # In-memory session state (no history saved)
+│   │   └── AssessmentContext.tsx  # State & localStorage persistence
 │   ├── data/
 │   │   └── assessments.ts      # Types, grading helpers & sample assessments
 │   ├── pages/
@@ -116,14 +129,17 @@ Markholic/
 └── vite.config.ts
 ```
 
----
-
-## Privacy & Preview Mode
-
-Markaholic currently runs in **local preview mode**. Uploaded reports and rubrics are read inside your browser to generate preview assessments, and **no history is saved** (`localStorage` is not used — data clears when you refresh or close the tab). No files are sent to an external server.
+</details>
 
 ---
 
-## License
+## 🔒 Privacy & Preview Mode
+
+> [!IMPORTANT]
+> Markaholic currently runs in **local preview mode**. Uploaded reports and rubrics are read inside your browser to generate preview assessments, and saved scores and checklist states are stored in `localStorage`. No files are sent to an external server.
+
+---
+
+## 📄 License
 
 © 2026 Markaholic. All rights reserved.
